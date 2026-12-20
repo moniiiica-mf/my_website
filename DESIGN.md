@@ -4,7 +4,9 @@
 - Public site: **Work / Fun / About** (no Notes).
 - Private admin (`/admin`, login required, never public): Profile, About +
   experience timeline, Work projects, Fun projects (with filter tags),
-  AI settings.
+  **LLM** page (everything MonicaLLM should know: background, Q&A,
+  personality/tone, rules for what it may or may not say, suggested
+  questions per page, on/off switch, test chat).
 - `personal-llm/` — MonicaLLM source being migrated into the site.
 
 ## Layout (reference: rachelchen.tech structure, Monica's own identity)

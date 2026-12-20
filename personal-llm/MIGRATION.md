@@ -1,8 +1,10 @@
 # MonicaLLM — migration notes
 
 Copied from `moniiiica-mf/PersonalLLM` (main) as the starting point.
-`Stockholm .mov` (13 MB) was left out; the `Film/` images were kept because
-they belong to the Stockholm Dilemma project and will move into the CMS later.
+Kept as a **functional reference only**. Project content (the `Film/` images,
+`Stockholm .mov`) was not copied; the bio/project text still hard-coded in
+`server.js` and `app.js` will not be reused — all knowledge will come from the
+admin's **LLM** page and the portfolio data Monica enters later.
 
 ## What exists today
 
@@ -29,9 +31,9 @@ they belong to the Stockholm Dilemma project and will move into the CMS later.
 
 1. Move the chat endpoint into the website's server (`/api/chat` route) so it
    shares one deployment and one `ANTHROPIC_API_KEY`.
-2. Build the system prompt at request time from the CMS data
-   (profile, about, experience, published Work/Fun projects) + an
-   "AI settings" field for extra background written in the admin.
+2. Build the system prompt at request time from the admin's **LLM page**
+   (background, Q&A, tone, rules, suggested questions) plus the published
+   portfolio data (profile, about, experience, Work/Fun projects).
 3. Rebuild the UI as a right-hand collapsible panel: title "MonicaLLM",
    reset + close buttons, "Ask me anything." with per-page suggested
    questions, input at the bottom. Collapsed state = a small toggle in the
