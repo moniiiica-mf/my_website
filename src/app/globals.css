@@ -1,0 +1,33 @@
+:root {
+  --bg: #f4f3f0;
+  --bg-panel: #eeede9;
+  --fg: #1d1d1b;
+  --muted: #8b8a85;
+  --faint: #b9b8b2;
+  --line: #e1e0db;
+  --accent: #2f45ff;
+  --font-sans: system-ui, sans-serif;
+  --gutter: 28px;
+  --col-left: 252px;
+  --panel-w: 420px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button, input, textarea, select { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: #fff; }
