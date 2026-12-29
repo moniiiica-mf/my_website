@@ -66,9 +66,11 @@
 /* ---------- Work grid ---------- */
 .work-grid {
   columns: 2;
-  column-gap: 20px;
-  max-width: 1360px;
+  column-gap: 18px;
+  /* ~10% narrower than the content column, so covers breathe a little. */
+  max-width: min(1220px, 90%);
 }
+.work-grid .card { margin-bottom: 40px; }
 .card {
   display: block;
   break-inside: avoid;
@@ -476,7 +478,7 @@ html.has-cursor .cursor { display: block; }
   .site-nav ul { position: static; margin: 48px 0 0; display: flex; gap: 22px; }
   .site-nav a.is-active::before { display: none; }
   .site-main { padding: 36px 16px 80px; }
-  .work-grid { columns: 1; }
+  .work-grid { columns: 1; max-width: none; }
   .fun-grid { columns: 2; column-gap: 14px; }
   .timeline { grid-template-columns: 80px 1fr; }
   .llm-panel { width: 100%; border-left: 0; }
