@@ -115,7 +115,7 @@ export function UploadButton({
     Array.from(files).forEach((f) => form.append("file", f));
     try {
       const res = await fetch("/api/admin/upload", { method: "POST", body: form });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({ error: `Upload failed (${res.status}). Try fewer or smaller files.` }));
       if (!res.ok) throw new Error(data.error || "Upload failed.");
       onUploaded(data.urls);
     } catch (err) {
