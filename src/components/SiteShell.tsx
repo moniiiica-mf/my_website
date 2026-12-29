@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Cursor from "./Cursor";
 import ChatPanel from "./ChatPanel";
+import LLMLauncher from "./LLMLauncher";
 import type { PageKey } from "@/lib/types";
 
 type Props = {
@@ -38,6 +39,7 @@ export default function SiteShell({ name, tagline, accent, llm, children }: Prop
   const pathname = usePathname();
   const page = pageFor(pathname);
   const [open, setOpen] = useState(false);
+  const [pendingQuestion, setPendingQuestion] = useState<string | undefined>();
 
   // Open by default on wide screens; remember the visitor's choice.
   useEffect(() => {
@@ -69,12 +71,6 @@ export default function SiteShell({ name, tagline, accent, llm, children }: Prop
       <header className="site-header">
         <Link href="/" className="site-name">{name}</Link>
         <span className="site-tagline">{tagline}</span>
-        {llm.enabled && !showPanel && (
-          <button type="button" className="llm-toggle" onClick={() => toggle(true)}>
-            <span className="llm-toggle-dot" aria-hidden />
-            {llm.name}
-          </button>
-        )}
       </header>
 
       <nav className="site-nav" aria-label="Primary">
@@ -95,6 +91,18 @@ export default function SiteShell({ name, tagline, accent, llm, children }: Prop
 
       <main className="site-main">{children}</main>
 
+      {llm.enabled && !showPanel && (
+        <LLMLauncher
+          name={llm.name}
+          subject={name.split(" ")[0] || name}
+          suggestions={llm.suggestions[page]}
+          onOpen={(question) => {
+            setPendingQuestion(question);
+            toggle(true);
+          }}
+        />
+      )}
+
       {llm.enabled && (
         <aside className={`llm-panel ${showPanel ? "is-open" : ""}`} aria-hidden={!showPanel}>
           {showPanel && (
@@ -103,7 +111,11 @@ export default function SiteShell({ name, tagline, accent, llm, children }: Prop
               greeting={llm.greeting}
               suggestions={llm.suggestions[page]}
               subject={name.split(" ")[0] || name}
-              onClose={() => toggle(false)}
+              initialQuestion={pendingQuestion}
+              onClose={() => {
+                setPendingQuestion(undefined);
+                toggle(false);
+              }}
             />
           )}
         </aside>

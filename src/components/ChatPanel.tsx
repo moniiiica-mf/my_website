@@ -12,9 +12,11 @@ type Props = {
   onClose?: () => void;
   /** Placeholder subject, e.g. "Monica". */
   subject: string;
+  /** Asked automatically when the panel opens (e.g. from the launcher bubble). */
+  initialQuestion?: string;
 };
 
-export default function ChatPanel({ name, greeting, suggestions, onClose, subject }: Props) {
+export default function ChatPanel({ name, greeting, suggestions, onClose, subject, initialQuestion }: Props) {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -26,6 +28,15 @@ export default function ChatPanel({ name, greeting, suggestions, onClose, subjec
   }, [messages]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
+
+  const askedInitial = useRef(false);
+  useEffect(() => {
+    if (initialQuestion && !askedInitial.current) {
+      askedInitial.current = true;
+      send(initialQuestion);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- ask once on open
+  }, [initialQuestion]);
 
   async function send(text: string) {
     const q = text.trim();
