@@ -229,3 +229,10 @@
   .grid-2, .grid-3, .cover-edit { grid-template-columns: 1fr; }
   .row { flex-wrap: wrap; }
 }
+
+/* Import text */
+.import { margin: 0 0 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.import > p { margin: 0; }
+.import-box { width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--line, #e5e3de); border-radius: 12px; background: #fff; }
+.import-box p { margin: 0; }
+.import-box textarea { width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }

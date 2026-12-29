@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useContent } from "./ContentContext";
 import { RowActions, uid } from "./fields";
+import ImportProjects from "./ImportProjects";
 import type { Project, ProjectKind } from "@/lib/types";
 
 export function newProject(kind: ProjectKind, order: number): Project {
@@ -48,6 +49,7 @@ export default function ProjectList({ kind }: { kind: ProjectKind }) {
         <p className="muted">Order here = order on your site. Drafts are hidden from visitors.</p>
         <button type="button" className="btn btn-primary" onClick={add}>+ New project</button>
       </div>
+      <ImportProjects kind={kind} />
       <div className="project-list">
         {list.length === 0 && <p className="muted">No projects yet.</p>}
         {list.map((p, i) => (
