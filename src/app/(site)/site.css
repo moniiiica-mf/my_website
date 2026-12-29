@@ -178,12 +178,12 @@
 .project-back {
   display: inline-block;
   color: var(--muted);
-  margin-bottom: 28px;
+  margin-bottom: 22px;
   transition: color 0.2s, transform 0.3s;
 }
 .project-back:hover { color: var(--fg); transform: translateX(-4px); }
 
-.project-hero { margin: 0 0 56px; }
+.project-hero { margin: 0 0 44px; }
 .project-hero img,
 .project-gallery img {
   display: block;
@@ -200,21 +200,21 @@
   font-weight: 450;
   letter-spacing: -0.025em;
   line-height: 1.15;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
 }
 .project-summary {
   font-size: clamp(18px, 1.5vw, 20px);
   line-height: 1.55;
   letter-spacing: -0.01em;
   color: var(--muted);
-  margin: 0 0 28px;
+  margin: 0 0 24px;
 }
 .project-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 14px 24px;
-  padding: 16px 0;
-  margin-bottom: 40px;
+  padding: 14px 0;
+  margin-bottom: 32px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   font-size: 15px;
@@ -222,22 +222,22 @@
 .project-facts dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.07em; }
 .project-facts dd { margin: 3px 0 0; line-height: 1.4; }
 
-.project-body { margin-bottom: 64px; color: #55544f; line-height: 1.75; }
-.project-body p { margin: 0 0 1.1em; }
+.project-body { margin-bottom: 56px; color: #55544f; line-height: 1.6; }
+.project-body p { margin: 0 0 0.85em; }
 .project-body h2 {
   color: var(--fg);
   font-size: 19px;
   font-weight: 500;
   letter-spacing: -0.015em;
-  margin: 2.2em 0 0.6em;
+  margin: 1.7em 0 0.35em;
 }
 .project-body h2:first-child { margin-top: 0; }
 
-.project-gallery { display: grid; gap: 36px; margin: 0 0 64px; }
+.project-gallery { display: grid; gap: 28px; margin: 0 0 56px; }
 .project-gallery figure { margin: 0; }
 .project-gallery figcaption { margin-top: 12px; color: var(--muted); font-size: 15px; }
 
-.project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 80px; }
+.project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 64px; }
 .project-links a {
   padding: 9px 16px;
   border-radius: 999px;
