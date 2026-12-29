@@ -12,6 +12,7 @@ const NAV = [
   { href: "/admin/work", label: "Work" },
   { href: "/admin/fun", label: "Fun" },
   { href: "/admin/llm", label: "MonicaLLM" },
+  { href: "/admin/import", label: "Import" },
 ];
 
 function SaveBar() {
