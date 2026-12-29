@@ -113,7 +113,7 @@ export default function ProjectEditor() {
 
       <Section
         title="Hover video"
-        hint="Optional. A short muted clip (MP4 or WebM, up to 40 MB) that plays over the cover when someone hovers the card. On phones it plays while the card is on screen. Keep it short, about 10–25 seconds."
+        hint="Optional. A short muted clip (MP4 or WebM, up to 40 MB). When someone hovers the card with a mouse, it plays in a small window next to the pointer; the cover stays as it is. Keep it short, about 10–25 seconds."
       >
         <div className="cover-edit">
           <div className="cover-preview" style={{ background: p.coverBg }}>
