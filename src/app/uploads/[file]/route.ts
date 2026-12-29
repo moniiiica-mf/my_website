@@ -8,23 +8,42 @@ const TYPES: Record<string, string> = {
   webp: "image/webp",
   gif: "image/gif",
   avif: "image/avif",
+  mp4: "video/mp4",
+  webm: "video/webm",
 };
 
-export async function GET(_req: Request, ctx: RouteContext<"/uploads/[file]">) {
+export async function GET(req: Request, ctx: RouteContext<"/uploads/[file]">) {
   const { file } = await ctx.params;
   // Only plain generated names: uuid.ext — no path traversal.
-  if (!/^[a-f0-9-]{36}\.(jpg|png|webp|gif|avif)$/.test(file)) {
+  if (!/^[a-f0-9-]{36}\.(jpg|png|webp|gif|avif|mp4|webm)$/.test(file)) {
     return new Response("Not found", { status: 404 });
   }
+  let data: Buffer;
   try {
-    const data = await fs.readFile(path.join(UPLOAD_DIR, file));
-    return new Response(new Uint8Array(data), {
-      headers: {
-        "Content-Type": TYPES[file.split(".").pop()!],
-        "Cache-Control": "public, max-age=31536000, immutable",
-      },
-    });
+    data = await fs.readFile(path.join(UPLOAD_DIR, file));
   } catch {
     return new Response("Not found", { status: 404 });
   }
+  const headers = {
+    "Content-Type": TYPES[file.split(".").pop()!],
+    "Cache-Control": "public, max-age=31536000, immutable",
+    "Accept-Ranges": "bytes",
+  };
+  // Safari only plays video when the server answers byte-range requests.
+  const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") ?? "");
+  if (range && (range[1] || range[2])) {
+    const size = data.length;
+    let start = range[1] ? Number(range[1]) : size - Number(range[2]);
+    let end = range[1] && range[2] ? Number(range[2]) : size - 1;
+    start = Math.max(0, start);
+    end = Math.min(end, size - 1);
+    if (start > end) {
+      return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+    }
+    return new Response(new Uint8Array(data.subarray(start, end + 1)), {
+      status: 206,
+      headers: { ...headers, "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": String(end - start + 1) },
+    });
+  }
+  return new Response(new Uint8Array(data), { headers: { ...headers, "Content-Length": String(data.length) } });
 }

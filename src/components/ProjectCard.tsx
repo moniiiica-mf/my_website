@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Project } from "@/lib/types";
+import CardVideo from "./CardVideo";
 
 export default function ProjectCard({ project, hidden }: { project: Project; hidden?: boolean }) {
   const href = `/${project.kind}/${project.slug}`;
@@ -17,6 +18,7 @@ export default function ProjectCard({ project, hidden }: { project: Project; hid
         ) : (
           <div className="card-placeholder">{project.title}</div>
         )}
+        {project.coverVideo && <CardVideo src={project.coverVideo} />}
       </div>
       {project.kind === "work" ? (
         <div className="card-caption">

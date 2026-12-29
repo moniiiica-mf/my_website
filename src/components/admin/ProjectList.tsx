@@ -11,7 +11,7 @@ export function newProject(kind: ProjectKind, order: number): Project {
   const id = uid();
   return {
     id, kind, slug: `untitled-${id.slice(0, 6)}`, title: "Untitled project", subtitle: "", meta: "", year: "",
-    role: "", tags: [], summary: "", body: "", cover: "", coverBg: "#e6e4df", images: [], links: [],
+    role: "", tags: [], summary: "", body: "", cover: "", coverBg: "#e6e4df", coverVideo: "", images: [], links: [],
     aiNotes: "", published: false, order,
   };
 }

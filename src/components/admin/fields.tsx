@@ -96,10 +96,12 @@ export function UploadButton({
   onUploaded,
   multiple,
   label = "Upload image",
+  accept = "image/jpeg,image/png,image/webp,image/gif,image/avif",
 }: {
   onUploaded: (urls: string[]) => void;
   multiple?: boolean;
   label?: string;
+  accept?: string;
 }) {
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -132,7 +134,7 @@ export function UploadButton({
       <input
         ref={input}
         type="file"
-        accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+        accept={accept}
         multiple={multiple}
         hidden
         onChange={(e) => upload(e.target.files)}

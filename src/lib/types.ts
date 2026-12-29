@@ -50,6 +50,8 @@ export type Project = {
   cover: string;
   /** Background colour shown behind the cover / when there is no cover. */
   coverBg: string;
+  /** Optional short muted video that plays over the cover on hover. */
+  coverVideo: string;
   images: ProjectImage[];
   links: Link[];
   /** Extra notes only MonicaLLM reads (never shown on the site). */

@@ -24,6 +24,7 @@ export function defaultContent(): Content {
     body: "Replace this with the story of the project: the problem, your process, and the outcome.\n\nAdd as many paragraphs as you like in the admin.",
     cover: "",
     coverBg,
+    coverVideo: "",
     images: [],
     links: [],
     aiNotes: "",

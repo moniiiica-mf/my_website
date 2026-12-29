@@ -111,6 +111,31 @@ export default function ProjectEditor() {
         </div>
       </Section>
 
+      <Section
+        title="Hover video"
+        hint="Optional. A short muted clip (MP4 or WebM, up to 40 MB) that plays over the cover when someone hovers the card. On phones it plays while the card is on screen. Keep it short, about 10–25 seconds."
+      >
+        <div className="cover-edit">
+          <div className="cover-preview" style={{ background: p.coverBg }}>
+            {p.coverVideo ? (
+              <video src={p.coverVideo} muted loop playsInline autoPlay />
+            ) : (
+              <span className="muted small">No video</span>
+            )}
+          </div>
+          <div className="stack">
+            <div className="row">
+              <UploadButton
+                label={p.coverVideo ? "Replace video" : "Upload video"}
+                accept="video/mp4,video/webm"
+                onUploaded={([url]) => set("coverVideo", url)}
+              />
+              {p.coverVideo && <button type="button" className="btn" onClick={() => set("coverVideo", "")}>Remove</button>}
+            </div>
+          </div>
+        </div>
+      </Section>
+
       <Section title="Story">
         <Area label="One-line summary" rows={2} value={p.summary} onChange={(v) => set("summary", v)} hint="Large intro text on the project page." />
         <Area label="Details" rows={12} value={p.body} onChange={(v) => set("body", v)} hint="Leave an empty line between paragraphs. Start a line with ## for a section heading. Write [image 1] on its own line to show image 1 there." />

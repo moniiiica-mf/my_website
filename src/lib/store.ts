@@ -40,12 +40,19 @@ const IMAGE_TYPES: Record<string, string> = {
   "image/gif": "gif",
   "image/avif": "avif",
 };
+const VIDEO_TYPES: Record<string, string> = {
+  "video/mp4": "mp4",
+  "video/webm": "webm",
+};
 export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+export const MAX_VIDEO_BYTES = 40 * 1024 * 1024;
 
 export async function saveUpload(file: File): Promise<string> {
-  const ext = IMAGE_TYPES[file.type];
-  if (!ext) throw new Error("Only JPG, PNG, WebP, GIF or AVIF images are allowed.");
-  if (file.size > MAX_UPLOAD_BYTES) throw new Error("Image is larger than 15 MB.");
+  const video = VIDEO_TYPES[file.type];
+  const ext = IMAGE_TYPES[file.type] ?? video;
+  if (!ext) throw new Error("Only JPG, PNG, WebP, GIF, AVIF images or MP4, WebM videos are allowed.");
+  if (video && file.size > MAX_VIDEO_BYTES) throw new Error("Video is larger than 40 MB.");
+  if (!video && file.size > MAX_UPLOAD_BYTES) throw new Error("Image is larger than 15 MB.");
   await fs.mkdir(UPLOAD_DIR, { recursive: true });
   const name = `${randomUUID()}.${ext}`;
   await fs.writeFile(path.join(UPLOAD_DIR, name), Buffer.from(await file.arrayBuffer()));
@@ -90,6 +97,7 @@ export function emptyProject(kind: Project["kind"]): Project {
     body: "",
     cover: "",
     coverBg: "#e6e4df",
+    coverVideo: "",
     images: [],
     links: [],
     aiNotes: "",
