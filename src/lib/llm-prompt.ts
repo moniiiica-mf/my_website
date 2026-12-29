@@ -67,7 +67,7 @@ export function buildSystemPrompt(c: Content): string {
           p.role && `Role: ${p.role}`,
           p.tags.length ? `Tags: ${p.tags.join(", ")}` : "",
           p.summary && `Summary: ${p.summary}`,
-          p.body && `Details:\n${paragraphs(p.body)}`,
+          p.body && `Details:\n${paragraphs(p.body.replace(/^\s*\[\s*image\s+\d+\s*\]\s*$/gim, ""))}`,
           p.aiNotes && `Extra notes:\n${paragraphs(p.aiNotes)}`,
           p.links.length ? `Links: ${p.links.map((l) => `${l.label} ${l.url}`).join("; ")}` : "",
         ].filter(Boolean);

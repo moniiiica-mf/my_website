@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import Paragraphs from "./Paragraphs";
+import Paragraphs, { inlineImageIndexes } from "./Paragraphs";
 import type { Project } from "@/lib/types";
 
 export default function ProjectDetail({ project, next }: { project: Project; next?: Project }) {
@@ -11,6 +11,9 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
     project.meta && { k: "Type", v: project.meta },
     project.year && { k: "Year", v: project.year },
   ].filter(Boolean) as { k: string; v: string }[];
+  // Images placed in the text with [image N] aren't repeated at the end.
+  const inline = inlineImageIndexes(project.body);
+  const gallery = project.images.filter((_, i) => !inline.has(i));
 
   return (
     <article className="project" style={{ "--card-bg": project.coverBg } as CSSProperties}>
@@ -41,13 +44,13 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
 
       {project.body && (
         <div className="project-body">
-          <Paragraphs text={project.body} />
+          <Paragraphs text={project.body} images={project.images} />
         </div>
       )}
 
-      {project.images.length > 0 && (
+      {gallery.length > 0 && (
         <div className="project-gallery">
-          {project.images.map((img) => (
+          {gallery.map((img) => (
             <figure key={img.id}>
               <img src={img.url} alt={img.caption || project.title} loading="lazy" />
               {img.caption && <figcaption>{img.caption}</figcaption>}

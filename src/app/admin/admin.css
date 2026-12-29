@@ -236,3 +236,4 @@
 .import-box { width: 100%; display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1px solid var(--line, #e5e3de); border-radius: 12px; background: #fff; }
 .import-box p { margin: 0; }
 .import-box textarea { width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+.image-tag { font-family: ui-monospace, Menlo, monospace; font-size: 13px; padding: 2px 8px; border-radius: 6px; background: #f0eee9; user-select: all; }

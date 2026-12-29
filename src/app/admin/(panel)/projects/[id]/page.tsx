@@ -113,12 +113,12 @@ export default function ProjectEditor() {
 
       <Section title="Story">
         <Area label="One-line summary" rows={2} value={p.summary} onChange={(v) => set("summary", v)} hint="Large intro text on the project page." />
-        <Area label="Details" rows={12} value={p.body} onChange={(v) => set("body", v)} hint="Problem, process, outcome… Leave an empty line between paragraphs." />
+        <Area label="Details" rows={12} value={p.body} onChange={(v) => set("body", v)} hint="Leave an empty line between paragraphs. Start a line with ## for a section heading. Write [image 1] on its own line to show image 1 there." />
       </Section>
 
       <Section
         title="Images"
-        hint="Shown in order on the project page. Add a caption to explain each one."
+        hint="Put one inside the text by writing its tag, like [image 2], in Details. Images you don't place show at the end, in this order."
         actions={
           <UploadButton
             multiple
@@ -133,6 +133,14 @@ export default function ProjectEditor() {
             <div key={img.id} className="image-row">
               <img src={img.url} alt="" />
               <div className="stack grow">
+                <div className="row">
+                  <code className="image-tag">[image {i + 1}]</code>
+                  {p.body.match(new RegExp(`\\[\\s*image\\s+${i + 1}\\s*\\]`, "i")) ? (
+                    <small className="muted">In the text</small>
+                  ) : (
+                    <small className="muted">At the end</small>
+                  )}
+                </div>
                 <input
                   className="input"
                   placeholder="Caption (optional)"

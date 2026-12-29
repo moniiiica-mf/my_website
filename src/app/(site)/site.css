@@ -232,6 +232,9 @@
   margin: 1.7em 0 0.35em;
 }
 .project-body h2:first-child { margin-top: 0; }
+.project-body .inline-figure { margin: 1.6em 0; }
+.project-body .inline-figure img { display: block; width: 100%; height: auto; }
+.project-body .inline-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
 
 .project-gallery { display: grid; gap: 28px; margin: 0 0 56px; }
 .project-gallery figure { margin: 0; }
