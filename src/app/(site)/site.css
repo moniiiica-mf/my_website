@@ -69,8 +69,8 @@
 .work-grid {
   columns: 2;
   column-gap: 18px;
-  /* ~10% narrower than the content column, so covers breathe a little. */
-  max-width: min(1220px, 90%);
+  /* 80% of the content column, so the grid ends well before the right edge. */
+  max-width: min(1100px, 80%);
 }
 .work-grid .card { margin-bottom: 40px; }
 .card {
@@ -149,9 +149,12 @@
 .filters button.is-active { background: var(--accent); color: #fff; }
 
 .fun-grid {
-  columns: 4 200px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
   column-gap: 20px;
-  max-width: 1360px;
+  /* Same right edge as the Work grid; at most three projects per row. */
+  max-width: min(1100px, 80%);
 }
 .fun-grid .card { margin-bottom: 26px; }
 .fun-grid .card-placeholder { aspect-ratio: 1; font-size: 17px; }
@@ -534,7 +537,7 @@ html.has-cursor .cursor { display: block; }
   .site-nav a.is-active::before { display: none; }
   .site-main, .site-main:has(.project) { padding: 36px 16px 80px; }
   .work-grid { columns: 1; max-width: none; }
-  .fun-grid { columns: 2; column-gap: 14px; }
+  .fun-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
   .timeline { grid-template-columns: 80px 1fr; }
   .llm-panel { width: 100%; border-left: 0; }
 }
