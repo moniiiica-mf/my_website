@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-const W = 300; // preview width in px; height follows the 16:10 box
+const W = 300; // preview width in px; height follows the video
 const GAP = 28; // distance from the pointer
 
 /**
@@ -24,7 +24,11 @@ export default function CardVideo({ src }: { src: string }) {
     el.style.width = W + "px";
     el.setAttribute("aria-hidden", "true");
     const v = document.createElement("video");
-    Object.assign(v, { src, muted: true, loop: true, playsInline: true, preload: "none", tabIndex: -1 });
+    Object.assign(v, { src, muted: true, loop: true, playsInline: true, preload: "metadata", tabIndex: -1 });
+    // Match the window to the video's own shape, so nothing gets cropped.
+    v.addEventListener("loadedmetadata", () => {
+      if (v.videoWidth && v.videoHeight) el.style.aspectRatio = `${v.videoWidth} / ${v.videoHeight}`;
+    });
     el.append(v);
     document.body.append(el);
 
