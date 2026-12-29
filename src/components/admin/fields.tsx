@@ -154,7 +154,7 @@ export function LinksEditor({
     <div className="stack">
       {links.map((l, i) => (
         <div key={i} className="row">
-          <input className="input" placeholder="Label (e.g. LinkedIn)" value={l.label} onChange={(e) => onChange(links.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
+          <input className="input w-md" placeholder="Label (e.g. LinkedIn)" value={l.label} onChange={(e) => onChange(links.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)))} />
           <input className="input grow" placeholder="https://…" value={l.url} onChange={(e) => onChange(links.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} />
           <RowActions
             onUp={i > 0 ? () => onChange(move(links, i, -1)) : undefined}
