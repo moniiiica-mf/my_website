@@ -92,6 +92,34 @@ export function RowActions({ onUp, onDown, onRemove }: { onUp?: () => void; onDo
 }
 
 /** Uploads one or more images and returns their URLs. */
+const MAX_SIDE = 3200; // px; plenty for a full-screen view on a retina display
+const SHRINK_OVER = 4 * 1024 * 1024; // only touch images bigger than 4 MB
+
+/**
+ * Big photos and boards straight from Figma or a phone can be 20+ MB. Before
+ * uploading, scale them down to MAX_SIDE and re-encode as high-quality WebP
+ * (which keeps transparency). Small images and GIFs are sent as they are.
+ */
+async function shrinkImage(file: File): Promise<File> {
+  if (!file.type.startsWith("image/") || file.type === "image/gif" || file.size <= SHRINK_OVER) return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    const w = Math.round(bitmap.width * scale);
+    const h = Math.round(bitmap.height * scale);
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, w, h);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/webp", 0.9));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.[^.]+$/, "") + ".webp", { type: "image/webp" });
+  } catch {
+    return file;
+  }
+}
+
 export function UploadButton({
   onUploaded,
   multiple,
@@ -112,8 +140,8 @@ export function UploadButton({
     setBusy(true);
     setError("");
     const form = new FormData();
-    Array.from(files).forEach((f) => form.append("file", f));
     try {
+      for (const f of Array.from(files)) form.append("file", await shrinkImage(f));
       const res = await fetch("/api/admin/upload", { method: "POST", body: form });
       const data = await res.json().catch(() => ({ error: `Upload failed (${res.status}). Try fewer or smaller files.` }));
       if (!res.ok) throw new Error(data.error || "Upload failed.");
