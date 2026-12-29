@@ -19,8 +19,9 @@ const MAX_SHOWS = 4;
 const DISMISS_KEY = "llm-bubble-dismissed";
 
 /**
- * The collapsed state of the chat: a floating pill with a breathing dot,
- * and a speech bubble that types out a teaser every so often.
+ * The collapsed state of the chat: a link-like item in the header row with a
+ * breathing dot, and a speech bubble that drops down and types out a teaser.
+ * It stays pinned to the top-right corner while the page scrolls.
  */
 export default function LLMLauncher({ name, subject, suggestions, onOpen }: Props) {
   const [visible, setVisible] = useState(false);
@@ -29,6 +30,15 @@ export default function LLMLauncher({ name, subject, suggestions, onOpen }: Prop
   const [hopping, setHopping] = useState(false);
   const dismissed = useRef(false);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Once the page scrolls, the launcher gets a backing so it stays legible.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const teasers: Teaser[] = [
     { text: `Ask about ${subject} here` },
@@ -94,30 +104,7 @@ export default function LLMLauncher({ name, subject, suggestions, onOpen }: Prop
   const done = teaser ? typed.length >= teaser.text.length : false;
 
   return (
-    <div className="launcher">
-      <div className={`bubble ${visible ? "is-visible" : ""}`} aria-hidden={!visible}>
-        <button
-          type="button"
-          className="bubble-text"
-          tabIndex={visible ? 0 : -1}
-          onClick={() => onOpen(teaser?.question)}
-        >
-          {typed}
-          <span className={`bubble-caret ${done ? "is-done" : ""}`} aria-hidden />
-        </button>
-        <button
-          type="button"
-          className="bubble-close"
-          tabIndex={visible ? 0 : -1}
-          aria-label="Hide hint"
-          onClick={dismiss}
-        >
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden>
-            <path d="M2 2l6 6M8 2L2 8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-          </svg>
-        </button>
-      </div>
-
+    <div className={`launcher ${scrolled ? "is-scrolled" : ""}`}>
       <button
         type="button"
         className={`launcher-btn ${hopping ? "is-hopping" : ""}`}
@@ -140,6 +127,32 @@ export default function LLMLauncher({ name, subject, suggestions, onOpen }: Prop
         </span>
         <span className="launcher-label">{name}</span>
       </button>
+      <div
+        className={`bubble ${visible ? "is-visible" : ""}`}
+        aria-hidden={!visible}
+        onMouseEnter={() => hoverTimer.current && clearTimeout(hoverTimer.current)}
+      >
+        <button
+          type="button"
+          className="bubble-text"
+          tabIndex={visible ? 0 : -1}
+          onClick={() => onOpen(teaser?.question)}
+        >
+          {typed}
+          <span className={`bubble-caret ${done ? "is-done" : ""}`} aria-hidden />
+        </button>
+        <button
+          type="button"
+          className="bubble-close"
+          tabIndex={visible ? 0 : -1}
+          aria-label="Hide hint"
+          onClick={dismiss}
+        >
+          <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden>
+            <path d="M2 2l6 6M8 2L2 8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+          </svg>
+        </button>
+      </div>
     </div>
   );
 }
