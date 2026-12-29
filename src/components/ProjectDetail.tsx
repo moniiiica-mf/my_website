@@ -15,14 +15,6 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
   return (
     <article className="project" style={{ "--card-bg": project.coverBg } as CSSProperties}>
       <Link href={back.href} className="project-back">← {back.label}</Link>
-      <figure className="project-hero">
-        {project.cover ? (
-          <img src={project.cover} alt={project.title} />
-        ) : (
-          <div className="card-placeholder">{project.title}</div>
-        )}
-      </figure>
-
       <header className="project-head">
         <h1 className="project-title">{project.title}</h1>
         {project.summary && <p className="project-summary">{project.summary}</p>}
@@ -38,6 +30,14 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
           ))}
         </dl>
       )}
+
+      <figure className="project-hero">
+        {project.cover ? (
+          <img src={project.cover} alt={project.title} />
+        ) : (
+          <div className="card-placeholder">{project.title}</div>
+        )}
+      </figure>
 
       {project.body && (
         <div className="project-body">
