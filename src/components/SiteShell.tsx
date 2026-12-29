@@ -39,7 +39,6 @@ export default function SiteShell({ name, tagline, accent, llm, children }: Prop
   const pathname = usePathname();
   const page = pageFor(pathname);
   const [open, setOpen] = useState(false);
-  const [pendingQuestion, setPendingQuestion] = useState<string | undefined>();
 
   // Open by default on wide screens; remember the visitor's choice.
   useEffect(() => {
@@ -95,11 +94,7 @@ export default function SiteShell({ name, tagline, accent, llm, children }: Prop
         <LLMLauncher
           name={llm.name}
           subject={name.split(" ")[0] || name}
-          suggestions={llm.suggestions[page]}
-          onOpen={(question) => {
-            setPendingQuestion(question);
-            toggle(true);
-          }}
+          onOpen={() => toggle(true)}
         />
       )}
 
@@ -111,11 +106,7 @@ export default function SiteShell({ name, tagline, accent, llm, children }: Prop
               greeting={llm.greeting}
               suggestions={llm.suggestions[page]}
               subject={name.split(" ")[0] || name}
-              initialQuestion={pendingQuestion}
-              onClose={() => {
-                setPendingQuestion(undefined);
-                toggle(false);
-              }}
+              onClose={() => toggle(false)}
             />
           )}
         </aside>

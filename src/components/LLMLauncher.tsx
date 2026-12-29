@@ -2,35 +2,33 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Teaser = { text: string; question?: string };
-
 type Props = {
   name: string;
   subject: string;
-  /** Suggested questions for the current page. */
-  suggestions: string[];
-  onOpen: (question?: string) => void;
+  onOpen: () => void;
 };
 
 const FIRST_DELAY = 2500;
-const SHOW_FOR = 7000;
-const GAP = 16000;
-const MAX_SHOWS = 4;
+/** A new pop-up every 20 seconds… */
+const EVERY = 20000;
+/** …each staying on screen this long. */
+const SHOW_FOR = 6000;
 const DISMISS_KEY = "llm-bubble-dismissed";
 
 /**
  * The collapsed state of the chat: a link-like item in the header row with a
- * breathing dot, and a speech bubble that drops down and types out a teaser.
- * It stays pinned to the top-right corner while the page scrolls.
+ * breathing dot, and a speech bubble that drops down every 20 seconds and
+ * types out "Ask about Monica here". It stays pinned to the top-right corner
+ * while the page scrolls.
  */
-export default function LLMLauncher({ name, subject, suggestions, onOpen }: Props) {
+export default function LLMLauncher({ name, subject, onOpen }: Props) {
+  const text = `Ask about ${subject} here`;
   const [visible, setVisible] = useState(false);
-  const [teaser, setTeaser] = useState<Teaser | null>(null);
   const [typed, setTyped] = useState("");
   const [hopping, setHopping] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const dismissed = useRef(false);
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [scrolled, setScrolled] = useState(false);
 
   // Once the page scrolls, the launcher gets a backing so it stays legible.
   useEffect(() => {
@@ -40,58 +38,48 @@ export default function LLMLauncher({ name, subject, suggestions, onOpen }: Prop
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const teasers: Teaser[] = [
-    { text: `Ask about ${subject} here` },
-    ...suggestions.filter(Boolean).map((q) => ({ text: q, question: q })),
-  ];
-  const teasersKey = teasers.map((t) => t.text).join("|");
-
-  // Cycle through teasers while the panel is collapsed.
+  // Pop the bubble up every 20 seconds while the panel is collapsed.
   useEffect(() => {
     try {
       dismissed.current = sessionStorage.getItem(DISMISS_KEY) === "1";
     } catch {}
     if (dismissed.current) return;
 
-    const list = teasersKey.split("|");
     const timers: ReturnType<typeof setTimeout>[] = [];
-    let shows = 0;
-
-    const show = (i: number) => {
-      if (dismissed.current || shows >= MAX_SHOWS) return;
-      shows++;
-      const t = teasers.find((x) => x.text === list[i % list.length]) ?? teasers[0];
-      setTeaser(t);
+    const pop = () => {
+      if (dismissed.current) return;
       setVisible(true);
       setHopping(true);
       timers.push(setTimeout(() => setHopping(false), 700));
       timers.push(setTimeout(() => setVisible(false), SHOW_FOR));
-      timers.push(setTimeout(() => show(i + 1), SHOW_FOR + GAP));
     };
-    timers.push(setTimeout(() => show(0), FIRST_DELAY));
+    timers.push(setTimeout(pop, FIRST_DELAY));
+    const interval = setInterval(pop, EVERY);
 
-    return () => timers.forEach(clearTimeout);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- restart only when the teaser list changes
-  }, [teasersKey]);
+    return () => {
+      clearInterval(interval);
+      timers.forEach(clearTimeout);
+    };
+  }, []);
 
-  // Typewriter effect for the bubble text.
+  // Typewriter effect each time the bubble appears.
   useEffect(() => {
-    if (!visible || !teaser) return;
+    if (!visible) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
       // eslint-disable-next-line react-hooks/set-state-in-effect -- no animation: show the whole text at once
-      setTyped(teaser.text);
+      setTyped(text);
       return;
     }
     setTyped("");
     let i = 0;
     const id = setInterval(() => {
       i++;
-      setTyped(teaser.text.slice(0, i));
-      if (i >= teaser.text.length) clearInterval(id);
+      setTyped(text.slice(0, i));
+      if (i >= text.length) clearInterval(id);
     }, 32);
     return () => clearInterval(id);
-  }, [visible, teaser]);
+  }, [visible, text]);
 
   const dismiss = () => {
     dismissed.current = true;
@@ -101,20 +89,17 @@ export default function LLMLauncher({ name, subject, suggestions, onOpen }: Prop
     } catch {}
   };
 
-  const done = teaser ? typed.length >= teaser.text.length : false;
+  const done = typed.length >= text.length;
 
   return (
     <div className={`launcher ${scrolled ? "is-scrolled" : ""}`}>
       <button
         type="button"
         className={`launcher-btn ${hopping ? "is-hopping" : ""}`}
-        onClick={() => onOpen()}
+        onClick={onOpen}
         onMouseEnter={() => {
           if (hoverTimer.current) clearTimeout(hoverTimer.current);
-          if (!dismissed.current && !visible) {
-            setTeaser(teasers[0]);
-            setVisible(true);
-          }
+          if (!dismissed.current) setVisible(true);
         }}
         onMouseLeave={() => {
           hoverTimer.current = setTimeout(() => setVisible(false), 2500);
@@ -132,12 +117,7 @@ export default function LLMLauncher({ name, subject, suggestions, onOpen }: Prop
         aria-hidden={!visible}
         onMouseEnter={() => hoverTimer.current && clearTimeout(hoverTimer.current)}
       >
-        <button
-          type="button"
-          className="bubble-text"
-          tabIndex={visible ? 0 : -1}
-          onClick={() => onOpen(teaser?.question)}
-        >
+        <button type="button" className="bubble-text" tabIndex={visible ? 0 : -1} onClick={onOpen}>
           {typed}
           <span className={`bubble-caret ${done ? "is-done" : ""}`} aria-hidden />
         </button>
