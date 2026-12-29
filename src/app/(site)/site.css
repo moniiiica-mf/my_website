@@ -255,6 +255,9 @@
 .project-body h2:first-child { margin-top: 0; }
 .project-body .inline-figure { margin: 1.6em 0; }
 .project-body .inline-figure img { display: block; width: 100%; height: auto; }
+.project-hero img,
+.project-body img,
+.project-gallery img { cursor: zoom-in; }
 .project-body .inline-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
 
 .project-gallery { display: grid; gap: 28px; margin: 0 0 56px; }
@@ -541,4 +544,49 @@ html.has-cursor .cursor { display: block; }
   .fun-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
   .timeline { grid-template-columns: 80px 1fr; }
   .llm-panel { width: 100%; border-left: 0; }
+}
+
+/* ---------- Image viewer ---------- */
+.zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  background: rgba(20, 20, 20, 0.94);
+  color: #f3f2ef;
+  animation: zoom-in 0.25s ease both;
+}
+@keyframes zoom-in { from { opacity: 0; } to { opacity: 1; } }
+.zoom-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 28px 28px 0;
+  overflow: auto;
+}
+.zoom-stage img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  cursor: zoom-in;
+  animation: zoom-pop 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes zoom-pop { from { transform: scale(0.96); } to { transform: none; } }
+.zoom.is-full .zoom-stage { place-items: start; }
+.zoom.is-full .zoom-stage img { max-width: none; max-height: none; cursor: zoom-out; margin: auto; }
+.zoom-bar {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 28px 20px;
+  font-size: 15px;
+}
+.zoom-caption { flex: 1; color: rgba(243, 242, 239, 0.7); }
+.zoom-nav { display: flex; align-items: center; gap: 14px; font-variant-numeric: tabular-nums; }
+.zoom-bar button { color: inherit; font: inherit; background: none; border: 0; padding: 4px 6px; cursor: pointer; }
+.zoom-bar button:hover { color: var(--accent, #2f3cff); }
+@media (prefers-reduced-motion: reduce) {
+  .zoom, .zoom-stage img { animation: none; }
 }

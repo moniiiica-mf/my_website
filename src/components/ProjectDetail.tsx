@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import Paragraphs, { inlineImageIndexes } from "./Paragraphs";
+import ImageZoom from "./ImageZoom";
 import type { Project } from "@/lib/types";
 
 export default function ProjectDetail({ project, next }: { project: Project; next?: Project }) {
@@ -71,6 +72,7 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
         <Link href={back.href}>All {back.label.toLowerCase()}</Link>
         {next && <Link href={`/${next.kind}/${next.slug}`}>Next: {next.title} →</Link>}
       </nav>
+      <ImageZoom />
     </article>
   );
 }
