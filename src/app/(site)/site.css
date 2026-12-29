@@ -156,6 +156,7 @@
   /* Same right edge as the Work grid; at most three projects per row. */
   max-width: min(1100px, 80%);
 }
+.fun-col { min-width: 0; }
 .fun-grid .card { margin-bottom: 26px; }
 .fun-grid .card-placeholder { aspect-ratio: 1; font-size: 17px; }
 .fun-grid .card-caption { display: block; margin-top: 10px; line-height: 1.45; }
