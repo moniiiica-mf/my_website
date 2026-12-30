@@ -138,7 +138,7 @@ export default function ProjectEditor() {
 
       <Section title="Story">
         <Area label="One-line summary" rows={2} value={p.summary} onChange={(v) => set("summary", v)} hint="Large intro text on the project page." />
-        <Area label="Details" rows={12} value={p.body} onChange={(v) => set("body", v)} hint="Leave an empty line between paragraphs. Start a line with ## for a section heading. Write [image 1] on its own line to show image 1 there." />
+        <Area label="Details" rows={12} value={p.body} onChange={(v) => set("body", v)} hint="Leave an empty line between paragraphs. Start a line with ## for a section heading, or ### for a smaller one. Write [image 1] on its own line to show image 1 there." />
       </Section>
 
       <Section
