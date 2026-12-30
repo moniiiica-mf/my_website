@@ -88,7 +88,14 @@
   height: auto;
   transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s;
 }
-.card:hover .card-media img { transform: scale(1.025); }
+.card-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card:hover .card-media img,
+.card:hover .card-media video { transform: scale(1.025); }
 .hover-preview {
   position: fixed;
   top: 0;

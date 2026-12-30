@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Project } from "@/lib/types";
 import CardVideo from "./CardVideo";
+import { LoopVideo } from "./Media";
 
 export default function ProjectCard({ project, hidden }: { project: Project; hidden?: boolean }) {
   const href = `/${project.kind}/${project.slug}`;
@@ -13,12 +14,15 @@ export default function ProjectCard({ project, hidden }: { project: Project; hid
       style={{ "--card-bg": project.coverBg } as CSSProperties}
     >
       <div className="card-media">
-        {project.cover ? (
+        {/* Work cards play their video right in the card; Fun cards pop it up on hover. */}
+        {project.kind === "work" && project.coverVideo ? (
+          <LoopVideo src={project.coverVideo} label={project.title} poster={project.cover} />
+        ) : project.cover ? (
           <img src={project.cover} alt={project.title} loading="lazy" />
         ) : (
           <div className="card-placeholder">{project.title}</div>
         )}
-        {project.coverVideo && <CardVideo src={project.coverVideo} />}
+        {project.kind !== "work" && project.coverVideo && <CardVideo src={project.coverVideo} />}
       </div>
       {project.kind === "work" ? (
         <div className="card-caption">

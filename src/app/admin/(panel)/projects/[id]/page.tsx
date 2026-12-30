@@ -112,8 +112,12 @@ export default function ProjectEditor() {
       </Section>
 
       <Section
-        title="Hover video"
-        hint="Optional. A short muted clip (MP4 or WebM, up to 40 MB). When someone hovers the card with a mouse, it plays in a small window next to the pointer; the cover stays as it is. Keep it short, about 10–25 seconds."
+        title={p.kind === "work" ? "Card video" : "Hover video"}
+        hint={
+          p.kind === "work"
+            ? "Optional. A short muted clip (MP4 or WebM, up to 40 MB) that plays on a loop right in the Work card, in place of the cover. The cover is shown until it loads. Keep it short, about 10–25 seconds."
+            : "Optional. A short muted clip (MP4 or WebM, up to 40 MB). When someone hovers the card with a mouse, it plays in a small window next to the pointer; the cover stays as it is. Keep it short, about 10–25 seconds."
+        }
       >
         <div className="cover-edit">
           <div className="cover-preview" style={{ background: p.coverBg }}>

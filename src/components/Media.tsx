@@ -13,16 +13,18 @@ export default function Media({ src, alt }: { src: string; alt: string }) {
   return <img src={src} alt={alt} loading="lazy" />;
 }
 
-function LoopVideo({ src, label }: { src: string; label: string }) {
+export function LoopVideo({ src, label, poster }: { src: string; label: string; poster?: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
     v.muted = true;
+    // Respect "reduce motion": keep the first frame (or poster) still.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const play = () => v.play().catch(() => {});
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? play() : v.pause()));
     io.observe(v);
     return () => io.disconnect();
   }, []);
-  return <video ref={ref} src={src} aria-label={label || undefined} loop playsInline preload="metadata" data-loop-video="" />;
+  return <video ref={ref} src={src} poster={poster || undefined} aria-label={label || undefined} loop playsInline preload="metadata" />;
 }
