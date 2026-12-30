@@ -1,10 +1,10 @@
 :root {
-  --bg: #f4f3f0;
-  --bg-panel: #eeede9;
+  --bg: #f1f1ef;
+  --bg-panel: #eaeae7;
   --fg: #1d1d1b;
   --muted: #8b8a85;
   --faint: #b9b8b2;
-  --line: #e1e0db;
+  --line: #dfdfdb;
   --accent: #2f45ff;
   --font-sans: system-ui, sans-serif;
   --gutter: 28px;
