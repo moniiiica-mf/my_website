@@ -199,7 +199,7 @@
 .cover-preview img, .cover-preview video { width: 100%; height: 100%; object-fit: cover; }
 .image-list { display: flex; flex-direction: column; gap: 10px; }
 .image-row { display: flex; gap: 14px; align-items: flex-start; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
-.image-row img { width: 140px; height: 96px; object-fit: cover; border-radius: 6px; flex: none; background: #eee; }
+.image-row img, .image-row video { width: 140px; height: 96px; object-fit: cover; border-radius: 6px; flex: none; background: #eee; }
 .danger-zone { margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
 
 /* LLM page */

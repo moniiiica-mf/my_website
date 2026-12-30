@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import Paragraphs, { inlineImageIndexes } from "./Paragraphs";
 import ImageZoom from "./ImageZoom";
+import Media from "./Media";
 import type { Project } from "@/lib/types";
 
 export default function ProjectDetail({ project, next }: { project: Project; next?: Project }) {
@@ -53,7 +54,7 @@ export default function ProjectDetail({ project, next }: { project: Project; nex
         <div className="project-gallery">
           {gallery.map((img) => (
             <figure key={img.id}>
-              <img src={img.url} alt={img.caption || project.title} loading="lazy" />
+              <Media src={img.url} alt={img.caption || project.title} />
               {img.caption && <figcaption>{img.caption}</figcaption>}
             </figure>
           ))}

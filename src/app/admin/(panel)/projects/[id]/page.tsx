@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useContent } from "@/components/admin/ContentContext";
 import { Area, LinksEditor, RowActions, Section, Text, Toggle, UploadButton, move, slugify, uid } from "@/components/admin/fields";
-import type { Project } from "@/lib/types";
+import { isVideoUrl, type Project } from "@/lib/types";
 
 export default function ProjectEditor() {
   const { id } = useParams<{ id: string }>();
@@ -143,11 +143,12 @@ export default function ProjectEditor() {
 
       <Section
         title="Images"
-        hint="Put one inside the text by writing its tag, like [image 2], in Details. Images you don't place show at the end, in this order."
+        hint="Images or short MP4/WebM videos (they play muted on a loop). Put one inside the text by writing its tag, like [image 2], in Details. Ones you don't place show at the end, in this order."
         actions={
           <UploadButton
             multiple
             label="+ Add images"
+            accept="image/jpeg,image/png,image/webp,image/gif,image/avif,video/mp4,video/webm"
             onUploaded={(urls) => set("images", [...p.images, ...urls.map((url) => ({ id: uid(), url, caption: "" }))])}
           />
         }
@@ -156,7 +157,7 @@ export default function ProjectEditor() {
         <div className="image-list">
           {p.images.map((img, i) => (
             <div key={img.id} className="image-row">
-              <img src={img.url} alt="" />
+              {isVideoUrl(img.url) ? <video src={img.url} muted loop autoPlay playsInline /> : <img src={img.url} alt="" />}
               <div className="stack grow">
                 <div className="row">
                   <code className="image-tag">[image {i + 1}]</code>
@@ -172,11 +173,13 @@ export default function ProjectEditor() {
                   value={img.caption}
                   onChange={(e) => set("images", p.images.map((x) => (x.id === img.id ? { ...x, caption: e.target.value } : x)))}
                 />
-                <div className="row">
-                  <button type="button" className="btn btn-sm" onClick={() => set("cover", img.url)} disabled={p.cover === img.url}>
-                    {p.cover === img.url ? "Cover" : "Use as cover"}
-                  </button>
-                </div>
+                {!isVideoUrl(img.url) && (
+                  <div className="row">
+                    <button type="button" className="btn btn-sm" onClick={() => set("cover", img.url)} disabled={p.cover === img.url}>
+                      {p.cover === img.url ? "Cover" : "Use as cover"}
+                    </button>
+                  </div>
+                )}
               </div>
               <RowActions
                 onUp={i > 0 ? () => set("images", move(p.images, i, -1)) : undefined}

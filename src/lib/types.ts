@@ -86,3 +86,6 @@ export type Content = {
   llm: LLMSettings;
   updatedAt: string;
 };
+
+/** Project images may also be short videos (mp4/webm), shown muted and looping. */
+export const isVideoUrl = (url: string) => /\.(mp4|webm)(\?|$)/i.test(url);

@@ -1,4 +1,5 @@
 import type { ProjectImage } from "@/lib/types";
+import Media from "./Media";
 
 /** A block that is only "[image 3]" places the project's third image there. */
 const IMAGE_TAG = /^\[\s*image\s+(\d+)\s*\]$/i;
@@ -43,7 +44,7 @@ export default function Paragraphs({ text, images = [] }: { text: string; images
         if (im) {
           out.push(
             <figure key={k++} className="inline-figure">
-              <img src={im.url} alt={im.caption || ""} loading="lazy" />
+              <Media src={im.url} alt={im.caption || ""} />
               {im.caption && <figcaption>{im.caption}</figcaption>}
             </figure>,
           );
