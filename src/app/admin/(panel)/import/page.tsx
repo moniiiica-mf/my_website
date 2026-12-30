@@ -163,7 +163,7 @@ export default function ImportPage() {
       <h1 className="page-title">Import</h1>
       <Section
         title="Paste an import block"
-        hint="Paste the block Claude prepared for you, then press Import. Projects with the same URL are updated; new ones are added. Covers and images are still uploaded in each project."
+        hint="Paste the block Claude prepared for you, or choose the .json file, then press Import. Projects with the same URL are updated; new ones are added. Covers and images are still uploaded in each project."
       >
         <textarea
           className="input mono"
@@ -177,6 +177,19 @@ export default function ImportPage() {
           <button type="button" className="btn btn-primary" onClick={run} disabled={!text.trim()}>
             Import
           </button>
+          <label className="btn">
+            Choose .json file
+            <input
+              type="file"
+              accept=".json,application/json,text/plain"
+              hidden
+              onChange={async (e) => {
+                const f = e.target.files?.[0];
+                if (f) setText(await f.text());
+                e.target.value = "";
+              }}
+            />
+          </label>
           {error && <small className="error">{error}</small>}
         </div>
       </Section>
