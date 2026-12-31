@@ -96,6 +96,16 @@
 }
 .card:hover .card-media img,
 .card:hover .card-media video { transform: scale(1.025); }
+/* Work card video: hidden over the cover until the card is hovered. */
+.card-media .hover-video:not(.no-poster) {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.35s, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.card-media .hover-video.is-playing { opacity: 1; }
 .hover-preview {
   position: fixed;
   top: 0;

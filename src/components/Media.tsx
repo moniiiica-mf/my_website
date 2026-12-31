@@ -28,3 +28,54 @@ export function LoopVideo({ src, label, poster }: { src: string; label: string; 
   }, []);
   return <video ref={ref} src={src} poster={poster || undefined} aria-label={label || undefined} loop playsInline preload="metadata" />;
 }
+
+/**
+ * A Work card's cover video: the cover image stays still until the card is
+ * hovered (or focused), then the video fades in and plays from the start.
+ * Leaving the card fades back to the cover, so scrolling the home page never
+ * has several videos playing at once.
+ */
+export function HoverVideo({ src, label, poster }: { src: string; label: string; poster?: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const v = ref.current;
+    const card = v?.closest(".card");
+    if (!v || !card) return;
+    v.muted = true;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = () => {
+      v.preload = "auto";
+      v.play().then(() => v.classList.add("is-playing")).catch(() => {});
+    };
+    const stop = () => {
+      v.classList.remove("is-playing");
+      v.pause();
+      v.currentTime = 0;
+    };
+    card.addEventListener("mouseenter", start);
+    card.addEventListener("mouseleave", stop);
+    card.addEventListener("focusin", start);
+    card.addEventListener("focusout", stop);
+    return () => {
+      card.removeEventListener("mouseenter", start);
+      card.removeEventListener("mouseleave", stop);
+      card.removeEventListener("focusin", start);
+      card.removeEventListener("focusout", stop);
+    };
+  }, []);
+  return (
+    <>
+      {poster ? <img src={poster} alt={label} loading="lazy" /> : null}
+      <video
+        ref={ref}
+        className={poster ? "hover-video" : "hover-video no-poster"}
+        src={src}
+        aria-hidden={poster ? "true" : undefined}
+        aria-label={poster ? undefined : label || undefined}
+        loop
+        playsInline
+        preload={poster ? "none" : "metadata"}
+      />
+    </>
+  );
+}
