@@ -43,9 +43,21 @@ export function HoverVideo({ src, label, poster }: { src: string; label: string;
     if (!v || !card) return;
     v.muted = true;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Load the video once the card is near the screen, so hovering can
+    // start it right away instead of waiting for the download.
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        v.preload = "auto";
+        v.load();
+      },
+      { rootMargin: "400px" },
+    );
+    io.observe(v);
     const start = () => {
-      v.preload = "auto";
-      v.play().then(() => v.classList.add("is-playing")).catch(() => {});
+      v.classList.add("is-playing");
+      v.play().catch(() => v.classList.remove("is-playing"));
     };
     const stop = () => {
       v.classList.remove("is-playing");
@@ -57,6 +69,7 @@ export function HoverVideo({ src, label, poster }: { src: string; label: string;
     card.addEventListener("focusin", start);
     card.addEventListener("focusout", stop);
     return () => {
+      io.disconnect();
       card.removeEventListener("mouseenter", start);
       card.removeEventListener("mouseleave", stop);
       card.removeEventListener("focusin", start);
