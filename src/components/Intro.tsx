@@ -31,7 +31,6 @@ export default function Intro({ name }: { name: string }) {
     try {
       sessionStorage.setItem(INTRO_SEEN_KEY, "1");
     } catch {}
-    root.style.overflow = "hidden";
 
     const timers: number[] = [];
     const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
@@ -50,7 +49,6 @@ export default function Intro({ name }: { name: string }) {
     };
     const finish = () => {
       setPhase("done");
-      root.style.overflow = "";
     };
 
     // Type the name.
@@ -61,7 +59,9 @@ export default function Intro({ name }: { name: string }) {
     }
     later(flyToHeader, t + HOLD_MS);
 
-    // Let the visitor skip straight to the site.
+    // Let the visitor skip straight to the site. Scrolling skips too, so the page
+    // is never scroll-locked: hiding the scrollbar would shift the layout and the
+    // name would land a few pixels off.
     const skip = () => {
       timers.forEach(clearTimeout);
       setShown(name.length);
@@ -81,7 +81,6 @@ export default function Intro({ name }: { name: string }) {
       window.removeEventListener("keydown", skip);
       window.removeEventListener("wheel", skip);
       window.removeEventListener("touchmove", skip);
-      root.style.overflow = "";
     };
   }, [name]);
 
