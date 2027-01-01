@@ -7,7 +7,7 @@ const TYPE_MS = 95; // per letter, with a little randomness so it feels typed
 const HOLD_MS = 450; // pause once the name is complete
 const MOVE_MS = 850; // name flies to the header
 
-type Phase = "typing" | "moving" | "done";
+type Phase = "typing" | "moving" | "landing" | "done";
 
 /**
  * Opening animation: on a blank page the visitor's first sight is the name being
@@ -39,13 +39,20 @@ export default function Intro({ name }: { name: string }) {
       const target = document.querySelector<HTMLElement>(".site-name");
       const text = textRef.current;
       if (target && text) {
+        // Scale by the measured width of the real name, not the font-size
+        // ratio: large and small text don't render at exactly the same width.
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        const b = range.getBoundingClientRect();
         const a = text.getBoundingClientRect();
-        const b = target.getBoundingClientRect();
-        const s = parseFloat(getComputedStyle(target).fontSize) / parseFloat(getComputedStyle(text).fontSize);
-        setMove({ x: b.left - a.left, y: b.top - a.top, s });
+        const s = b.width / a.width;
+        const y = b.top + b.height / 2 - (a.top + (a.height * s) / 2);
+        setMove({ x: b.left - a.left, y, s });
       }
       setPhase("moving");
-      later(finish, MOVE_MS + 250);
+      // Then crossfade into the real header name, which hides any sub-pixel difference.
+      later(() => setPhase("landing"), MOVE_MS);
+      later(finish, MOVE_MS + 300);
     };
     const finish = () => {
       setPhase("done");
