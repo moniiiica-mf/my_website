@@ -24,6 +24,8 @@ export type Experience = {
 export type About = {
   /** Paragraphs separated by a blank line. */
   intro: string;
+  /** Optional portrait shown on the About page. */
+  photo: string;
   experience: Experience[];
 };
 

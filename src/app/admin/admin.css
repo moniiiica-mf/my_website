@@ -237,3 +237,4 @@
 .import-box p { margin: 0; }
 .import-box textarea { width: 100%; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
 .image-tag { font-family: ui-monospace, Menlo, monospace; font-size: 13px; padding: 2px 8px; border-radius: 6px; background: #f0eee9; user-select: all; }
+.photo-preview { aspect-ratio: 4 / 5; width: 200px; background: #eceae5; font-size: 13px; }

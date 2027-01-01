@@ -1,7 +1,7 @@
 "use client";
 
 import { useContent } from "@/components/admin/ContentContext";
-import { Area, RowActions, Section, move, uid } from "@/components/admin/fields";
+import { Area, RowActions, Section, UploadButton, move, uid } from "@/components/admin/fields";
 import type { Experience } from "@/lib/types";
 
 export default function AboutPage() {
@@ -15,6 +15,21 @@ export default function AboutPage() {
       <h1 className="page-title">About</h1>
       <Section title="Introduction" hint="Leave an empty line between paragraphs.">
         <Area label="Intro" rows={10} value={a.intro} onChange={(v) => update((c) => ({ ...c, about: { ...c.about, intro: v } }))} />
+      </Section>
+      <Section title="Photo" hint="Optional. A portrait shown next to your introduction. A tall photo (about 4:5) works best.">
+        <div className="cover-edit">
+          <div className="cover-preview photo-preview">
+            {a.photo ? <img src={a.photo} alt="" /> : <span>No photo</span>}
+          </div>
+          <div className="row">
+            <UploadButton label={a.photo ? "Replace photo" : "Upload photo"} onUploaded={([url]) => update((c) => ({ ...c, about: { ...c.about, photo: url } }))} />
+            {a.photo && (
+              <button type="button" className="btn" onClick={() => update((c) => ({ ...c, about: { ...c.about, photo: "" } }))}>
+                Remove
+              </button>
+            )}
+          </div>
+        </div>
       </Section>
       <Section
         title="Experience"

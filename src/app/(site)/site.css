@@ -188,6 +188,28 @@
 
 /* ---------- About ---------- */
 .about { max-width: 520px; }
+/* With a photo: the portrait sits to the right of the text column and stays
+   in view while scrolling; the text column keeps its 520px measure. */
+.about.has-photo {
+  max-width: 880px;
+  display: grid;
+  grid-template-columns: minmax(0, 520px) minmax(200px, 300px);
+  column-gap: 60px;
+  align-items: start;
+}
+.about.has-photo > :not(.about-photo) { grid-column: 1; }
+.about-photo {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  margin: 0;
+  position: sticky;
+  top: 120px;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e7e5e0;
+}
+.about-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .about-intro p { margin: 0 0 1em; color: #4a4945; }
 .timeline {
   margin: 64px 0 0;
@@ -578,6 +600,8 @@ html.has-cursor .cursor { display: block; }
   .work-grid { columns: 1; max-width: none; }
   .fun-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
   .timeline { grid-template-columns: 80px 1fr; }
+  .about.has-photo { display: block; }
+  .about-photo { position: static; width: min(260px, 70%); margin-bottom: 32px; }
   .llm-panel { width: 100%; border-left: 0; }
 }
 

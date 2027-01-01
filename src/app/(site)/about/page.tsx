@@ -13,7 +13,12 @@ export default async function AboutPage() {
   ].filter(Boolean) as { label: string; url: string }[];
 
   return (
-    <div className="about">
+    <div className={about.photo ? "about has-photo" : "about"}>
+      {about.photo && (
+        <figure className="about-photo">
+          <img src={about.photo} alt={profile.name} />
+        </figure>
+      )}
       <div className="about-intro">
         <Paragraphs text={about.intro} />
       </div>

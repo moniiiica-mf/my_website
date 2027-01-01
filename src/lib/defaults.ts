@@ -45,6 +45,7 @@ export function defaultContent(): Content {
     about: {
       intro:
         "Write a short introduction about yourself here.\n\nA second paragraph about what you care about as a designer.\n\nWhat you're looking for next, and how to reach you.",
+      photo: "",
       experience: [
         { id: "exp-1", period: "Soon", company: "Company", role: "Role", highlight: true },
         { id: "exp-2", period: "2025", company: "Company", role: "Role", highlight: false },
