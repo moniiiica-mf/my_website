@@ -30,7 +30,11 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
         tagline={profile.tagline}
         accent={profile.accent}
         llm={{
-          enabled: llm.enabled,
+          // On the live site, hide MonicaLLM until an API key is set, so visitors
+          // never meet a chat that can't answer. Local dev always shows it.
+          enabled:
+            llm.enabled &&
+            (process.env.NODE_ENV !== "production" || !!process.env.ANTHROPIC_API_KEY),
           name: llm.name,
           greeting: llm.greeting,
           suggestions: llm.suggestions,

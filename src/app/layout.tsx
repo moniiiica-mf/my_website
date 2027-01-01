@@ -8,6 +8,8 @@ const serif = Instrument_Serif({ variable: "--font-serif", subsets: ["latin"], w
 export const metadata: Metadata = {
   title: "Monica Fang",
   description: "Portfolio",
+  // Unlisted until SITE_PUBLIC=1 (see next.config.ts).
+  robots: process.env.SITE_PUBLIC === "1" ? undefined : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

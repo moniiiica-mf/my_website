@@ -43,4 +43,6 @@ next-env.d.ts
 # local uploads (move to cloud storage in the Supabase step)
 /data/uploads/
 /data/content.json
+# copied in from data/uploads by scripts/publish.mjs
+/public/uploads/
 !.env.example
