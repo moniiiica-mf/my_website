@@ -10,12 +10,13 @@ const TYPES: Record<string, string> = {
   avif: "image/avif",
   mp4: "video/mp4",
   webm: "video/webm",
+  pdf: "application/pdf",
 };
 
 export async function GET(req: Request, ctx: RouteContext<"/uploads/[file]">) {
   const { file } = await ctx.params;
   // Only plain generated names: uuid.ext — no path traversal.
-  if (!/^[a-f0-9-]{36}\.(jpg|png|webp|gif|avif|mp4|webm)$/.test(file)) {
+  if (!/^[a-f0-9-]{36}\.(jpg|png|webp|gif|avif|mp4|webm|pdf)$/.test(file)) {
     return new Response("Not found", { status: 404 });
   }
   let data: Buffer;
@@ -28,6 +29,8 @@ export async function GET(req: Request, ctx: RouteContext<"/uploads/[file]">) {
     "Content-Type": TYPES[file.split(".").pop()!],
     "Cache-Control": "public, max-age=31536000, immutable",
     "Accept-Ranges": "bytes",
+    // PDFs (the résumé) open in the browser, and save with a readable name.
+    ...(file.endsWith(".pdf") ? { "Content-Disposition": 'inline; filename="Resume.pdf"' } : {}),
   };
   // Safari only plays video when the server answers byte-range requests.
   const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.get("range") ?? "");

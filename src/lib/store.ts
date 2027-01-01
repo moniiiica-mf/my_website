@@ -44,15 +44,20 @@ const VIDEO_TYPES: Record<string, string> = {
   "video/mp4": "mp4",
   "video/webm": "webm",
 };
+/** Documents, e.g. the résumé linked from About. */
+const DOC_TYPES: Record<string, string> = {
+  "application/pdf": "pdf",
+};
 export const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
 export const MAX_VIDEO_BYTES = 40 * 1024 * 1024;
 
 export async function saveUpload(file: File): Promise<string> {
   const video = VIDEO_TYPES[file.type];
-  const ext = IMAGE_TYPES[file.type] ?? video;
-  if (!ext) throw new Error("Only JPG, PNG, WebP, GIF, AVIF images or MP4, WebM videos are allowed.");
+  const doc = DOC_TYPES[file.type];
+  const ext = IMAGE_TYPES[file.type] ?? video ?? doc;
+  if (!ext) throw new Error("Only JPG, PNG, WebP, GIF, AVIF images, MP4, WebM videos or PDF files are allowed.");
   if (video && file.size > MAX_VIDEO_BYTES) throw new Error("Video is larger than 40 MB.");
-  if (!video && file.size > MAX_UPLOAD_BYTES) throw new Error("Image is larger than 15 MB.");
+  if (!video && file.size > MAX_UPLOAD_BYTES) throw new Error(`${doc ? "PDF" : "Image"} is larger than 15 MB.`);
   await fs.mkdir(UPLOAD_DIR, { recursive: true });
   const name = `${randomUUID()}.${ext}`;
   await fs.writeFile(path.join(UPLOAD_DIR, name), Buffer.from(await file.arrayBuffer()));

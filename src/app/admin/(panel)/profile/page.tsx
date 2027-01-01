@@ -1,7 +1,7 @@
 "use client";
 
 import { useContent } from "@/components/admin/ContentContext";
-import { LinksEditor, Section, Text } from "@/components/admin/fields";
+import { LinksEditor, Section, Text, UploadButton } from "@/components/admin/fields";
 import type { Profile } from "@/lib/types";
 
 export default function ProfilePage() {
@@ -20,7 +20,15 @@ export default function ProfilePage() {
           <Text label="Tagline" value={p.tagline} onChange={(v) => set("tagline", v)} placeholder="Interaction Designer" />
           <Text label="Email" type="email" value={p.email} onChange={(v) => set("email", v)} />
           <Text label="Location" value={p.location} onChange={(v) => set("location", v)} placeholder="Los Angeles, CA" />
-          <Text label="Résumé link" value={p.resumeUrl} onChange={(v) => set("resumeUrl", v)} placeholder="https://…" />
+          <Text label="Résumé link" value={p.resumeUrl} onChange={(v) => set("resumeUrl", v)} placeholder="https://… or upload a PDF" />
+          <div className="row">
+            <UploadButton label={p.resumeUrl.startsWith("/uploads/") ? "Replace résumé PDF" : "Upload résumé PDF"} accept="application/pdf" onUploaded={([url]) => set("resumeUrl", url)} />
+            {p.resumeUrl && (
+              <a className="btn" href={p.resumeUrl} target="_blank" rel="noreferrer">
+                Open
+              </a>
+            )}
+          </div>
         </div>
       </Section>
       <Section title="Links" hint="LinkedIn, Instagram, GitHub… shown at the bottom of About.">
