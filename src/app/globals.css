@@ -9,6 +9,8 @@
   --font-sans: system-ui, sans-serif;
   --gutter: 28px;
   --col-left: 200px;
+  /* Width of the centred frame that holds the header, nav and grids. */
+  --frame: 1200px;
   --panel-w: 420px;
 }
 

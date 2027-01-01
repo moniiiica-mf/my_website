@@ -2,7 +2,6 @@
 /* Everything (name, nav, grids) sits in one centred frame, so the work
    starts on the same line as the tagline and there is space on both sides. */
 .site {
-  --frame: 1200px;
   min-height: 100vh;
   display: grid;
   grid-template-columns: var(--col-left) minmax(0, 1fr);
@@ -366,7 +365,9 @@
 .launcher {
   position: fixed;
   top: 16px;
-  right: calc(var(--gutter) - 12px);
+  /* The label's right edge lines up with the right edge of the grids
+     (the button has 12px of padding and a 1px border around the label). */
+  right: calc(max(var(--gutter), (100vw - var(--frame)) / 2) - 13px);
   z-index: 15;
   display: flex;
   flex-direction: column;
