@@ -656,3 +656,49 @@ html.has-cursor .cursor { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .zoom, .zoom-stage img { animation: none; }
 }
+
+/* ---------- Opening animation (see Intro.tsx) ---------- */
+html[data-intro="skip"] .intro { display: none; }
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  transition: background-color 0.6s ease 0.3s;
+}
+.intro.is-moving { background-color: transparent; pointer-events: none; }
+.intro-name {
+  /* Same font, weight, line height and tracking as .site-name, so the
+     scaled-down name lands exactly on top of it. */
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+  color: var(--fg);
+  white-space: pre;
+  transform-origin: 0 0;
+  transition-property: transform, color;
+  transition-timing-function: cubic-bezier(0.65, 0, 0.2, 1);
+}
+.intro.is-moving .intro-name { color: var(--muted); }
+.intro-hidden { visibility: hidden; }
+.intro-caret {
+  display: inline-block;
+  width: 0;
+  height: 0.95em;
+  vertical-align: -0.12em;
+  position: relative;
+}
+.intro-caret::after {
+  content: "";
+  position: absolute;
+  left: 0.03em;
+  top: 0;
+  bottom: 0;
+  width: 0.045em;
+  background: var(--accent);
+  animation: intro-blink 1s steps(1) infinite;
+}
+.intro.is-moving .intro-caret { display: none; }
+@keyframes intro-blink { 50% { opacity: 0; } }

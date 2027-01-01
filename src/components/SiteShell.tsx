@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Cursor from "./Cursor";
+import Intro from "./Intro";
 import ChatPanel from "./ChatPanel";
 import LLMLauncher from "./LLMLauncher";
 import type { PageKey } from "@/lib/types";
@@ -65,6 +66,7 @@ export default function SiteShell({ name, tagline, accent, llm, children }: Prop
       className={`site ${showPanel ? "panel-open" : ""}`}
       style={{ "--accent": accent } as CSSProperties}
     >
+      <Intro name={name} />
       <Cursor />
 
       <header className="site-header">
